@@ -5,7 +5,7 @@ MBE 系ボコーダ（IMBE / AMBE / AMBE+ / AMBE+2）の復号ライブラリ（
 
 ```toml
 [dependencies]
-mbe = { git = "https://github.com/ky0615/mbe-rs", rev = "<コミット>" }
+mbe = { git = "https://github.com/enactive-systems/mbe-rs", rev = "<コミット>" }
 ```
 
 このリポジトリには、ライブラリと単体のテスト・道具だけを入れている。
