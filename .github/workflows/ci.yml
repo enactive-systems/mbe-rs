@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+
+      - run: cargo fmt --check
+      # 索引のループなど、開発時からの書き方の指摘は警告として出すだけにする
+      - run: cargo clippy --all-targets
+      # 規格のテキストを要する表の検算（--ignored）は、規格の PDF を置けないので CI では回さない
+      - run: cargo test --all-targets
+      - run: cargo doc --no-deps
+      # 依存の無い純粋な Rust なので、wasm32 でもそのまま組める
+      - run: cargo build --lib --target wasm32-unknown-unknown --release
